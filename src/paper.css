@@ -1,0 +1,177 @@
+.desk {
+  color: #231d15;
+  font-family: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+  background:
+    radial-gradient(ellipse at 55% 49%, #714719 0%, #583713 37%, #271909 77%, #100a05 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.desk-grain, .paper::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+}
+
+.desk-grain { mix-blend-mode: soft-light; opacity: .22; }
+.paper::after { content: ''; opacity: .19; mix-blend-mode: multiply; }
+.plane, .paper, .scene-layer, .prop, .scattered { position: absolute; }
+.plane { transform-origin: 0 0; }
+.book-edge { padding: 13px; background: #122d32; box-sizing: border-box; }
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(112deg, #d2af78 2%, #f4dbac 50%, #d0ac72 100%);
+  box-shadow: inset 0 0 54px #50331847;
+  overflow: hidden;
+}
+.book-shadow {
+  position: absolute;
+  inset: 0;
+  background: #160e08a8;
+  clip-path: polygon(21% 63%, 72% 40%, 95% 44%, 75% 76%, 61% 88%, 26% 90%);
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #0b222b, #15363e 47%, #0c2833);
+  border: 13px solid #071c23;
+  box-shadow: inset 0 0 35px #0008;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 26px 38px;
+  border: 3px double #b89149;
+  outline: 1px solid #8b6c37;
+  outline-offset: 9px;
+}
+.cover-title { color: #d8ab54; font-size: 64px; font-weight: 900; letter-spacing: 7px; text-shadow: 2px 3px #402d14; }
+.folio-stack { position: absolute; inset: 12px; }
+.folio-stack > i { display: block; position: absolute; height: 92%; width: 96%; border: 4px solid #fff2; box-sizing: border-box; }
+.ribbon {
+  position: absolute;
+  top: 96%;
+  width: 56px;
+  height: 70px;
+  box-shadow: 8px 9px 0 #23130677, inset 2px 3px 0 #fff2;
+}
+
+.scenery { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#052a29, #195447 43%, #d09c64 72%); }
+.stars { position: absolute; inset: 0; opacity: .4; background-image: radial-gradient(circle, #ffc86b 1px, transparent 2px); background-size: 53px 46px; }
+.moon {
+  position: absolute; width: 170px; height: 170px; border-radius: 50%;
+  left: 20%; top: 13%;
+  background: radial-gradient(circle at 38% 35%, #ffeab1 0%, #efce8c 72%, #bb8a52 100%);
+  box-shadow: 2px 4px 15px #ebc76e47;
+}
+.mountain { position: absolute; inset: 34% 0 24%; }
+.mountain.far { background: #516960; clip-path: polygon(0 100%, 0 65%, 10% 44%, 26% 69%, 39% 32%, 50% 53%, 57% 43%, 69% 67%, 82% 29%, 94% 54%, 100% 40%, 100% 100%); }
+.mountain.near { background: #274f4c; transform: translateY(18px); clip-path: polygon(0 100%, 0 72%, 14% 61%, 29% 75%, 43% 50%, 51% 57%, 64% 39%, 78% 63%, 91% 36%, 100% 54%, 100% 100%); }
+.sea { position: absolute; inset: 62% 0 0; background: linear-gradient(#193e42, #0d3238); box-shadow: inset 0 5px 0 #a4a36c48; }
+.ripples { position: absolute; width: 43%; left: 14%; top: 65%; height: 31%; background: repeating-linear-gradient(1deg, transparent 0 15px, #e9dd974b 16px 18px, transparent 19px 21px); clip-path: polygon(34% 0, 59% 0, 50% 32%, 79% 67%, 96% 100%, 0 100%, 16% 71%, 26% 37%); }
+.shore { position: absolute; right: -2%; top: 58%; width: 38%; height: 40%; clip-path: polygon(0 36%, 19% 13%, 42% 7%, 62% 15%, 100% 4%, 100% 100%, 0 100%); background: linear-gradient(#647153 15%, #322a20 18%, #252820); }
+.houses { position: absolute; top: 56%; left: 3%; display: flex; align-items: flex-end; gap: 5px; }
+.house { position: relative; height: 63px; background: #f0d1a2; border: 2px solid #5b54378c; box-shadow: 5px 3px #0e211a55; }
+.house::before { content: ''; position: absolute; inset: -20px -3px auto; height: 22px; background: var(--roof); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.house::after { content: ''; position: absolute; inset: 19px 10px 15px; background: repeating-linear-gradient(90deg, #3c4b42 0 5px, transparent 6px 15px); opacity: .43; }
+.tower { position: absolute; right: 12%; top: 19%; width: 58px; height: 195px; background: repeating-linear-gradient(#f0d7a6 0 30px, #a03427 31px 56px); clip-path: polygon(35% 0, 75% 0, 100% 100%, 0 100%); }
+.lantern { position: absolute; right: 12.2%; top: 15%; width: 49px; height: 34px; background: linear-gradient(#a33e26 34%, #eab452 38%, #e0b465 72%, #8f3022 75%); border-radius: 50% 50% 4px 4px; }
+.beam { position: absolute; top: 15%; right: 14%; width: 440px; height: 110px; transform-origin: 100% 41%; clip-path: polygon(100% 38%, 0 0, 0 95%); background: linear-gradient(90deg, #e7ce8d08, #f7dea17d 83%, #ffe5a6ae); }
+.waves { position: absolute; display: flex; bottom: -46px; left: -25px; gap: 4px; }
+.wave { width: 112px; height: 104px; border-radius: 50% 50% 0 0; border-top: 8px solid #95b894; background: #39786b; }
+.grassy-edge { position: absolute; inset: 82% 11px auto; height: 29px; background: repeating-linear-gradient(116deg, #859452 0 12px, #69864b 13px 20px, #c5a272 21px 32px); clip-path: polygon(0 0, 100% 0, 100% 62%, 97% 42%, 95% 94%, 91% 36%, 88% 100%, 85% 38%, 83% 80%, 78% 55%, 76% 98%, 71% 55%, 64% 78%, 56% 36%, 50% 98%, 43% 46%, 37% 95%, 33% 50%, 22% 86%, 18% 50%, 10% 98%, 6% 50%, 0 100%); }
+
+.tag-card {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 9px;
+  position: absolute; width: 209px; height: 68px;
+  background: linear-gradient(118deg, #ebcfa0, #f0d6a9 60%, #c39d68);
+  font-size: 27px; font-weight: 900;
+  border-top: 5px solid var(--ink);
+  color: var(--ink); box-shadow: 9px 10px 2px #170f0b76, inset 0 -2px #765e38;
+  white-space: nowrap;
+}
+.tag-card b { position: absolute; top: -28px; right: -3px; color: #bb3023; font: 48px/1 Arial, sans-serif; -webkit-text-stroke: 1px #ffdd95; }
+.film { display: flex; align-items: center; position: absolute; left: 487px; top: 498px; transform-origin: 50% 100%; }
+.film-frame {
+  position: relative; box-sizing: border-box;
+  width: 234px; height: 177px;
+  padding: 18px 10px; background: linear-gradient(96deg, #c1a378, #e7cda0 35%, #e2c89a 78%, #b69c70);
+  box-shadow: inset -5px 0 #9e805b8c, 5px 8px #442a1754;
+}
+.film-frame::before, .film-frame::after {
+  content: ''; position: absolute; left: 6px; right: 6px; height: 5px;
+  background: repeating-linear-gradient(90deg, #3e342b 0 7px, transparent 7px 16px);
+}
+.film-frame::before { top: 4px; } .film-frame::after { bottom: 4px; }
+.film-label { font: 700 14px/1.1 Georgia, serif; display: flex; justify-content: space-between; }
+.film-label b { font-size: 17px; color: #a24532; }
+.mini-poster { position: absolute; inset: 40px 13px 20px; border: 2px solid #987750; overflow: hidden; }
+.mini-poster.sketch { background: repeating-linear-gradient(162deg, transparent 0 10px, #9d875232 11px 12px, transparent 13px 30px), linear-gradient(#e8d4ac, #ded0a5); }
+.mini-silhouette { position: absolute; inset: 24% 0 0; background: var(--ground); clip-path: polygon(0 100%, 0 50%, 13% 52%, 26% 80%, 43% 53%, 52% 64%, 69% 40%, 83% 27%, 100% 15%, 100% 100%); }
+.mini-sun { position: absolute; width: 21px; height: 21px; border-radius: 50%; left: 18%; top: 13%; background: var(--sun); }
+.mini-ink { position: absolute; right: 13%; bottom: 24%; color: var(--ink); font-size: 37px; text-shadow: 1px 2px #160b0652; }
+
+.machine-side { background: linear-gradient(112deg, #baaa8a, #908264); }
+.machine-top { background: linear-gradient(118deg, #d6c4a1, #a09278); }
+.machine-front { background: linear-gradient(101deg, #b8a88b, #a29779 73%, #8d8069); box-shadow: inset 0 0 36px #4336295c; }
+.machine-front .brand { position: absolute; font: 800 93px/1 Georgia, serif; text-align: center; width: 100%; top: 45px; letter-spacing: 13px; }
+.machine-front .sub { position: absolute; font: 17px/1.2 Georgia, serif; text-align: center; width: 100%; top: 147px; letter-spacing: 5px; }
+.machine-top .slot, .machine-front .slot { position: absolute; left: 12%; right: 12%; height: 19px; background: #211b13; box-shadow: inset 0 5px 5px #050504; }
+.machine-top .slot { top: 51%; } .machine-front .slot { bottom: 36px; }
+.screw { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #726552; box-shadow: 0 1px #d4c199; }
+.prompt-slip { position: absolute; width: 360px; height: 196px; background: linear-gradient(125deg, #f1d9a9, #d3b382); box-shadow: 14px 18px 2px #160d07a0; padding: 23px 27px; box-sizing: border-box; }
+.prompt-slip .eyebrow { color: #8a7559; margin: 0 0 19px; font-size: 19px; }
+.prompt-slip .line { border-bottom: 1px solid #977d5155; font-size: 31px; line-height: 1.6; font-weight: 700; }
+.printer-sheet { position: absolute; width: 335px; height: 173px; background: #c8bca4; box-shadow: inset 0 0 0 12px #e1d4b9, 9px 14px 2px #160e0799; }
+.printer-sheet i, .scattered i { display: block; position: absolute; inset: 14% 12%; background: repeating-linear-gradient(#756a532e 0 3px, transparent 3px 10px); }
+.paper-name { position: absolute; box-sizing: border-box; width: 208px; height: 113px; padding: 12px; display: grid; place-items: center; font-size: 38px; font-weight: 700; background: #ddc69d; box-shadow: 14px 16px 1px #140b078c; }
+.bubble {
+  position: absolute; width: 142px; height: 94px; border-radius: 50%;
+  border: 5px solid #d8c3a0; display: grid; place-items: center; color: #f3dcb5; font-size: 47px;
+  box-shadow: 9px 11px 1px #1c11096a;
+}
+.bubble::before { position: absolute; content: ''; width: 39px; height: 38px; left: 15px; bottom: -24px; background: inherit; clip-path: polygon(0 0, 100% 0, 9% 100%); }
+.scattered { width: 224px; height: 139px; border: 10px solid #d2c4a6; box-sizing: border-box; background: #b8ad94; box-shadow: 6px 11px 5px #170d08a0; }
+.shadow { position: absolute; width: 170%; height: 30%; bottom: -4%; left: 14%; background: #2a1a10a3; transform: skewX(-64deg) rotate(-8deg); transform-origin: bottom left; filter: blur(1px); }
+.train { width: 138px; height: 88px; }
+.train .body { position: absolute; left: 2px; right: 4px; bottom: 22px; height: 41px; background: #292622; border-bottom: 12px solid #912f24; box-sizing: border-box; }
+.train .cab { position: absolute; right: 17px; bottom: 49px; width: 43px; height: 41px; background: #d3a758; border: 9px solid #302b24; box-sizing: border-box; }
+.train .chimney { position: absolute; left: 20px; bottom: 56px; width: 20px; height: 24px; background: #ba6a41; }
+.train .wheel { position: absolute; bottom: 0; width: 29px; height: 29px; border: 5px solid #6c382b; box-sizing: border-box; background: #26201c; border-radius: 50%; }
+.rocket { width: 80px; height: 137px; }
+.rocket .body { position: absolute; inset: 3px 12px 13px; background: #efe0bb; clip-path: polygon(50% 0, 82% 27%, 95% 73%, 69% 100%, 31% 100%, 5% 73%, 19% 27%); }
+.rocket .nose { position: absolute; inset: 2px 20px auto; height: 48px; background: #a93422; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rocket .port { position: absolute; width: 28px; height: 28px; background: #2d7d96; border: 5px solid #bd935c; border-radius: 50%; left: 22px; top: 50px; }
+.rocket .fins { position: absolute; inset: 77px 0 0; background: #ab4b2e; clip-path: polygon(23% 0, 34% 23%, 34% 61%, 0 100%, 8% 32%, 23% 0, 100% 100%, 90% 32%, 77% 0, 66% 23%, 66% 61%, 100% 100%); }
+.terminal { width: 117px; height: 106px; }
+.terminal .body { position: absolute; inset: 2px 1px 21px; background: #cbbf9e; border: 3px solid #9b8d75; border-radius: 10px; }
+.terminal .screen { position: absolute; inset: 14px 15px 34px; border-radius: 6px; background: #0a2e21; border: 3px solid #4b563c; }
+.terminal .screen::after { content: ''; position: absolute; inset: 9px 18px 7px 8px; background: repeating-linear-gradient(#9cce6c 0 3px, transparent 4px 10px); }
+.terminal .foot { position: absolute; bottom: 0; left: 9px; right: -8px; height: 22px; background: #ccbd97; transform: skewX(25deg); box-shadow: inset 0 -5px #a89b7d; }
+.person { width: 97px; height: 173px; }
+.person .hair { position: absolute; inset: 2px 17px auto; height: 76px; border: 4px solid #a68f74; border-radius: 46% 46% 35% 35%; background: #2a241f; }
+.person .face { position: absolute; left: 30px; top: 22px; width: 40px; height: 43px; border-radius: 45%; background: #e1ad72; }
+.person .coat { position: absolute; inset: 63px 10px auto; height: 73px; background: linear-gradient(105deg, #d7a046, #d6b25c); clip-path: polygon(22% 0, 78% 0, 96% 23%, 100% 94%, 0 100%, 4% 25%); }
+.person .boots { position: absolute; inset: 128px 25px auto; height: 42px; background: linear-gradient(90deg, #261e16 0 38%, transparent 39% 60%, #261e16 61%); border-bottom: 8px solid #a24131; }
+.flag { width: 80px; height: 124px; }
+.flag::before { content: ''; position: absolute; bottom: 0; left: 12px; width: 4px; height: 124px; background: #806949; }
+.flag::after { content: ''; position: absolute; top: 1px; left: 17px; width: 61px; height: 36px; background: #b7402d; clip-path: polygon(0 0, 100% 43%, 0 100%); }
+.megaphone { width: 126px; height: 112px; }
+.megaphone .horn { position: absolute; inset: 15px 2px 26px; background: linear-gradient(#9e527c, #583252); clip-path: polygon(0 2%, 96% 25%, 96% 74%, 0 100%); }
+.megaphone .horn::after { content: ''; position: absolute; inset: 4px 0 4px 4px; width: 32px; border-radius: 50%; background: #592b49; border: 4px solid #b66491; }
+.megaphone .handle { position: absolute; left: 68px; bottom: 2px; width: 21px; height: 28px; transform: skewX(19deg); background: #5d3c5e; }
+.caption-paper { position: absolute; inset: auto 0 44px; display: flex; justify-content: center; }
+.caption {
+  position: relative; padding: 11px 29px 14px; background: #f9e6bf; color: #231810;
+  font-weight: 900; font-size: 41px; line-height: 1.16; white-space: nowrap;
+  clip-path: polygon(0 14%, 4% 5%, 12% 10%, 25% 0, 38% 6%, 61% 2%, 79% 9%, 93% 4%, 99% 16%, 100% 89%, 93% 93%, 80% 89%, 69% 100%, 51% 94%, 41% 100%, 33% 94%, 17% 99%, 4% 92%, 1% 97%);
+}
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 52%, transparent 44%, #0c070410 66%, #08050386 92%); }
